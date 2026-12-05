@@ -95,6 +95,7 @@ vpc_endpoints = {
     security_group_ids  = optional(list(string), [])# Optional
     subnet_ids          = optional(list(string), [])# Optional
     route_table_ids     = optional(list(string), [])# Optional
+    policy              = optional(string, null)    # Optional: JSON policy document (null = default AWS policy)
   }
 }
 ```
@@ -143,6 +144,25 @@ module "vpc_endpoints" {
       private_dns_enabled = true
       security_group_ids  = ["sg-xxx"]
       subnet_ids          = ["subnet-xxx", "subnet-yyy"]
+    }
+
+    # Endpoint con policy restringida (opcional)
+    "secretsmanager" = {
+      vpc_id              = "vpc-xxx"
+      service_name        = "com.amazonaws.us-east-1.secretsmanager"
+      vpc_endpoint_type   = "Interface"
+      private_dns_enabled = true
+      security_group_ids  = ["sg-xxx"]
+      subnet_ids          = ["subnet-xxx", "subnet-yyy"]
+      policy = jsonencode({
+        Version = "2012-10-17"
+        Statement = [{
+          Effect    = "Allow"
+          Principal = "*"
+          Action    = "secretsmanager:GetSecretValue"
+          Resource  = "arn:aws:secretsmanager:us-east-1:123456789012:secret:myproject/*"
+        }]
+      })
     }
   }
 }

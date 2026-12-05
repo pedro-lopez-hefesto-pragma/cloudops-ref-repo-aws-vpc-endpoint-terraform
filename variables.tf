@@ -45,6 +45,7 @@ variable "vpc_endpoints" {
     security_group_ids  = optional(list(string), [])
     subnet_ids          = optional(list(string), [])
     route_table_ids     = optional(list(string), [])
+    policy              = optional(string, null)
   }))
   description = <<-EOF
     Map of VPC Endpoints to create. Key is the endpoint identifier.
@@ -56,6 +57,7 @@ variable "vpc_endpoints" {
     - security_group_ids: (list(string), optional) Security groups for Interface endpoints. Default: []
     - subnet_ids: (list(string), optional) Subnets for Interface/GatewayLoadBalancer endpoints. Default: []
     - route_table_ids: (list(string), optional) Route tables for Gateway endpoints. Default: []
+    - policy: (string, optional) JSON policy document attached to the endpoint (e.g. jsonencode({...})). Default: null (AWS default policy, full access)
     
     Example:
     vpc_endpoints = {
