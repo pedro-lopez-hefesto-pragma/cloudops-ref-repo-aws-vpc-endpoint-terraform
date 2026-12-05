@@ -95,7 +95,7 @@ vpc_endpoints = {
     security_group_ids  = optional(list(string), [])# Optional
     subnet_ids          = optional(list(string), [])# Optional
     route_table_ids     = optional(list(string), [])# Optional
-    policy              = optional(string, null)    # Optional: JSON policy document (null = default AWS policy)
+    policy              = optional(string, null)    # Optional: JSON policy document (null = default AWS policy; no soportado en GatewayLoadBalancer)
   }
 }
 ```
@@ -167,6 +167,8 @@ module "vpc_endpoints" {
   }
 }
 ```
+
+> **Nota sobre `policy`:** el atributo es *computed* en el provider. Volver a `null` una `policy` ya aplicada **NO restaura** la política por defecto (Terraform no detecta cambio). Para revertir, definir una policy explícita de acceso total (`Effect = "Allow"`, `Principal = "*"`, `Action = "*"`, `Resource = "*"`). Debe ser JSON válido y no aplica a endpoints `GatewayLoadBalancer` (el módulo lo rechaza con una validación).
 
 ### Ejemplo para EKS (Completo)
 
